@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Santa Secreto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="login">
+    <img src="images/santa.jpg" alt="Papá Noel tomando de la botella">
+    <form id="login-form">
+      <h1>Santa Secreto</h1>
+      <label for="nombre">Nombre</label>
+      <select id="nombre" required>
+        <option value="">Elegí tu nombre</option>
+      </select>
+      <label for="clave" id="clave-label">Contraseña</label>
+      <input id="clave" maxlength="50" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="clave-ayuda" required>
+      <p id="clave-ayuda" hidden>Es tu primera vez: inventá una fácil de recordar, de 4 letras o números como mínimo.</p>
+      <button id="entrar">Entrar</button>
+      <p class="error" role="alert"></p>
+      <p>¡No hagas trampa!</p>
+    </form>
+  </main>
+
+  <div id="panel" hidden>
+    <header>
+      <p>Hola, <span id="yo"></span></p>
+      <button id="salir" type="button">Salir</button>
+    </header>
+    <main>
+      <section id="mision">
+        <h1 id="falta-sorteo" hidden>Todavía falta el sorteo</h1>
+        <h1 id="te-toca">Te toca regalarle a <strong id="regala-a"></strong></h1>
+        <p>Monto del regalo: <b id="monto"></b></p>
+        <div id="que-quiere">
+          <h2>Qué quiere</h2>
+          <ul id="lista-regala-a"></ul>
+        </div>
+      </section>
+
+      <section id="santa" hidden>
+        <h1>Sorteo</h1>
+        <form id="ajustes-form">
+          <label for="nuevo-monto">Monto del regalo ($)</label>
+          <input id="nuevo-monto" type="number" inputmode="numeric" min="1" max="2000000000" required>
+          <h2>Hogares</h2>
+          <p>Las personas del mismo hogar no se regalan entre sí. Para mudar a alguien, agregá su nombre en el otro hogar.</p>
+          <div id="hogares"></div>
+          <button id="agregar-hogar" type="button">Agregar hogar</button>
+          <p id="aviso" class="error" role="status"></p>
+          <button>Guardar cambios</button>
+          <button id="sortear">Guardar y sortear</button>
+        </form>
+        <p class="error" role="alert"></p>
+      </section>
+
+      <section>
+        <h2 id="mi-lista-titulo">Mi lista de deseos</h2>
+        <ul id="mi-lista"></ul>
+        <form id="deseo-form">
+          <div id="para-campo" hidden>
+            <label for="para">Para la lista de</label>
+            <select id="para"><option value="">Elegí una persona</option></select>
+          </div>
+          <label for="titulo" id="titulo-label">¿Qué te gustaría recibir?</label>
+          <input id="titulo" maxlength="120" pattern=".*\S.*" title="Escribí un regalo" required>
+          <label for="descripcion">Detalles: talle, color, etc. (opcional)</label>
+          <textarea id="descripcion" maxlength="500" rows="2"></textarea>
+          <label for="link">Link (opcional)</label>
+          <input id="link" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.*" maxlength="2000" placeholder="https://" title="Tiene que empezar con https://">
+          <button>Agregar a la lista</button>
+        </form>
+        <p class="error" role="alert"></p>
+      </section>
+
+      <section>
+        <h2 id="otras-titulo">Las listas de los demás</h2>
+        <div id="otras-listas"></div>
+        <p class="error" role="alert"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
